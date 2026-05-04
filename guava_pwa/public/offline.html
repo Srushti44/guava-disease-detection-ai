@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GuavaMD – Offline</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Space+Mono&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #2F184B;
+      color: #F4EFFA;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      padding: 2rem;
+    }
+    .box {
+      border: 3px solid #532B88;
+      box-shadow: 8px 8px 0 #9B72CF;
+      padding: 3rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Audiowide', sans-serif;
+      font-size: 2rem;
+      color: #9B72CF;
+      margin-bottom: 1rem;
+    }
+    p { color: #C8B1E4; font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-block;
+      font-family: 'Audiowide', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.9rem 2rem;
+      border: 3px solid #F4EFFA;
+      background: transparent;
+      color: #F4EFFA;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #532B88;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #532B88; }
+    .icon { font-size: 3rem; margin-bottom: 1.5rem; }
+    .divider { border-top: 2px solid #532B88; margin: 1.5rem 0; }
+    .tip { font-size: 0.75rem; color: #9B72CF; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="icon">📵</div>
+    <h1>YOU'RE OFFLINE</h1>
+    <p>GuavaMD needs an internet connection to run the AI disease detection model and the conversational agent.</p>
+    <div class="divider"></div>
+    <p class="tip">Your past diagnosis history is still available when you reconnect. Check your connection and try again.</p>
+    <br />
+    <a href="/" class="btn">→ Try Again</a>
+  </div>
+</body>
+</html>

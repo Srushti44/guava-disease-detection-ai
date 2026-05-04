@@ -1,0 +1,12 @@
+fastapi==0.115.11
+uvicorn==0.34.0
+python-multipart==0.0.20
+onnxruntime==1.20.1
+numpy==1.26.4
+Pillow==10.4.0
+deep-translator==1.11.4
+python-dotenv==1.0.1
+requests==2.32.3
+gTTS==2.5.1
+opencv-python==4.10.0.84
+firebase-admin==7.4.0

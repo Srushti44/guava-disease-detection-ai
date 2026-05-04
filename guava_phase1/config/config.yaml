@@ -1,0 +1,124 @@
+# ============================================================
+# Guava Disease Management – Phase 1 Configuration
+# ============================================================
+
+project:
+  name: guava_disease_management
+  phase: 1
+  random_seed: 42
+  version: "1.0.0"
+
+# ── Input paths ──────────────────────────────────────────────
+paths:
+  data_root: "D:/machine learning project/dataset"
+  output_dir: "D:/machine learning project/guava_phase1/output"
+  processed_dir: "processed_224"
+  logs_dir: "D:/machine learning project/guava_phase1/logs"
+
+# ── Dataset structure ────────────────────────────────────────
+dataset:
+  # Subdirectories under data_root that contain class folders
+  source_dirs:
+    - "fruit"
+    - "leaf"
+  # Valid image extensions (lowercase)
+  valid_extensions:
+    - ".jpg"
+    - ".jpeg"
+    - ".png"
+
+# ── Image preprocessing ──────────────────────────────────────
+preprocessing:
+  target_size: [224, 224]
+  interpolation_downscale: "INTER_AREA"  # cv2 flag name
+  interpolation_upscale: "INTER_LINEAR"
+  clahe:
+    enabled: true
+    clip_limit: 2.0
+    tile_grid_size: [8, 8]
+  # Normalisation is applied at dataloader time, not saved to disk.
+  # Parameters are recorded here for reproducibility.
+  normalisation:
+    mean: [0.485, 0.456, 0.406]   # ImageNet mean (standard for transfer learning)
+    std:  [0.229, 0.224, 0.225]   # ImageNet std
+
+# ── Train / val / test split ─────────────────────────────────
+split:
+  train_ratio: 0.70
+  val_ratio:   0.15
+  test_ratio:  0.15
+  stratified: true
+
+# ── Duplicate detection ──────────────────────────────────────
+deduplication:
+  exact:
+    enabled: true
+    algorithm: "md5"
+  near:
+    enabled: true
+    algorithm: "phash"
+    hash_size: 8          # pHash grid size (8 = 64-bit hash)
+    hamming_threshold: 10 # Hamming distance ≤ this → near-duplicate
+
+# ── Augmentation ─────────────────────────────────────────────
+augmentation:
+  # Threshold below which a class is considered "minority"
+  minority_threshold: 3000
+  # Target minimum training count per class after augmentation
+  target_min_count: 3000
+  # Maximum augmented copies that can be generated per original image
+  max_copies_per_image: 10
+
+  # Applied to ALL classes during training set augmentation
+  base:
+    horizontal_flip:
+      p: 0.5
+    rotation:
+      limit: 15          # degrees
+      p: 0.7
+    brightness_contrast:
+      brightness_limit: 0.2
+      contrast_limit: 0.2
+      p: 0.6
+
+  # Applied ONLY to minority classes (in addition to base)
+  minority_extra:
+    random_resized_crop:
+      scale: [0.7, 1.0]
+      ratio: [0.75, 1.33]
+      p: 0.5
+    gaussian_noise:
+      var_limit: [5.0, 25.0]  # albumentations uses var_limit not sigma
+      p: 0.4
+    coarse_dropout:           # "cutout" in albumentations
+      max_holes: 1
+      max_height: 32
+      max_width: 32
+      p: 0.3
+    hue_saturation_value:
+      hue_shift_limit: 10
+      sat_shift_limit: 40
+      val_shift_limit: 40
+      p: 0.5
+
+# ── Class weights ─────────────────────────────────────────────
+class_weights:
+  # Formula: total_train / (num_classes * class_train_count)
+  # Computed on training counts AFTER augmentation
+  formula: "balanced"
+  output_file: "class_weights.json"
+
+# ── Performance ──────────────────────────────────────────────
+performance:
+  # Number of parallel workers for preprocessing
+  # Set to null to use cpu_count() - 1
+  num_workers: null
+  # Batch size for parallel processing
+  batch_size: 64
+  # Show progress bars
+  progress_bars: true
+
+# ── Logging ──────────────────────────────────────────────────
+logging:
+  level: "INFO"         # DEBUG for verbose, INFO for normal
+  file: "preprocessing.log"

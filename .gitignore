@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+
+# Models
+*.onnx
+*.pt
+
+# Dataset (IMPORTANT)
+dataset/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+
+# Secrets
+guava_backend/firebase_credentials.json
+
+
+
+# uploads & runtime data
+guava_backend/uploads/
+
+# logs
+*.log
+guava_phase1/logs/
+
+# zip / outputs
+*.zip
+
+# model outputs
+guava_phase1/output/
+guava_backend/models/

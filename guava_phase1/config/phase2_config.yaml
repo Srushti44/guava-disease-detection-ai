@@ -1,0 +1,80 @@
+# ============================================================
+# Guava Disease Management – Phase 2 Configuration
+# ============================================================
+
+project:
+  name: guava_disease_management
+  phase: 2
+  random_seed: 42
+
+# ── Paths (Google Drive paths used in Colab) ─────────────────
+paths:
+  data_root: "/content/drive/MyDrive/guava_project/output"
+  model_weights_dir: "/content/drive/MyDrive/guava_project/output/model_weights"
+  results_dir: "/content/drive/MyDrive/guava_project/output/results"
+  class_weights_file: "/content/drive/MyDrive/guava_project/output/class_weights.json"
+
+# ── Label remapping ───────────────────────────────────────────
+label_remap:
+  "Yld": "Yellow Leaf Disease"
+  "Multiple": "Multiple Diseases"
+  "Stylerendroot": "Styler End Rot"
+  "Algal Spot": "Algal Spot"
+  "Anthracnose": "Anthracnose"
+  "Black Mold": "Black Mold"
+  "Canker": "Canker"
+  "Citrus Canker": "Citrus Canker"
+  "Dot": "Dot Disease"
+  "Healthy": "Healthy"
+  "Insect Bite": "Insect Bite"
+  "Red Rust": "Red Rust"
+  "Rust": "Rust"
+  "Scab": "Scab"
+  "Scorch": "Scorch"
+  "Spiraling Whitefly": "Spiraling Whitefly"
+
+# ── Confidence thresholds ─────────────────────────────────────
+confidence:
+  invalid_threshold: 0.30
+  retake_threshold: 0.50
+  warning_threshold: 0.70
+
+# ── YOLOv8 ───────────────────────────────────────────────────
+yolo:
+  model_name: "yolov8s-cls.pt"
+  epochs: 50
+  batch_size: 32
+  imgsz: 224
+  lr: 0.0001
+  weight_decay: 0.00001
+  patience: 10
+  workers: 4
+  amp: true
+  dropout: 0.2
+  label_smoothing: 0.1
+
+# ── MobileNetV2 ───────────────────────────────────────────────
+mobilenet:
+  epochs: 50
+  batch_size: 64
+  lr: 0.0001
+  weight_decay: 0.00001
+  patience: 10
+  dropout: 0.3
+  num_workers: 4
+  freeze_epochs: 10
+  freeze_lr: 0.001
+
+# ── Focal Loss ────────────────────────────────────────────────
+focal_loss:
+  gamma: 2.0
+  reduction: "mean"
+
+# ── Ensemble ─────────────────────────────────────────────────
+ensemble:
+  yolo_weight: 0.5
+  mobilenet_weight: 0.5
+
+# ── Evaluation ───────────────────────────────────────────────
+evaluation:
+  speed_benchmark_n: 100

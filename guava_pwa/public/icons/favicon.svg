@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#2F184B"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#532B88" stroke-width="2"/>
+  <text x="32" y="42" font-family="monospace" font-size="28" font-weight="bold" fill="#9B72CF" text-anchor="middle">G</text>
+  <text x="42" y="52" font-family="monospace" font-size="14" fill="#C8B1E4" text-anchor="middle">MD</text>
+</svg>

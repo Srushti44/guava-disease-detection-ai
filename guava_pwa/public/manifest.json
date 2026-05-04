@@ -1,0 +1,42 @@
+{
+  "name": "GuavaMD – Disease Detector",
+  "short_name": "GuavaMD",
+  "description": "AI-powered guava disease detection for Indian farmers. Get instant diagnosis in Hindi, Marathi, Bengali, Tamil, or Malayalam.",
+  "theme_color": "#2F184B",
+  "background_color": "#F4EFFA",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "categories": ["agriculture", "health", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Scan Now",
+      "short_name": "Scan",
+      "description": "Start a new disease scan",
+      "url": "/scan"
+    },
+    {
+      "name": "AI Agent",
+      "short_name": "Chat",
+      "description": "Ask the AI agent",
+      "url": "/chat"
+    }
+  ]
+}
